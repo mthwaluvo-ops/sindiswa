@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message for Cindy</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    width:100vw;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+    width:90%;
+    max-width:500px;
+}
+
+h1{
+    margin-bottom:30px;
+    color:#222;
+}
+
+.buttons{
+    position:relative;
+    height:250px;
+}
+
+button{
+    padding:15px 20px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    position:absolute;
+    transition:0.2s;
+}
+
+#btn1{
+    left:20px;
+    top:20px;
+}
+
+#btn2{
+    right:20px;
+    top:120px;
+}
+
+#btn3{
+    left:50%;
+    top:180px;
+    transform:translateX(-50%);
+    background:#28a745;
+    color:white;
+}
+
+#finalMessage{
+    display:none;
+    font-size:22px;
+    color:#222;
+    line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="question">
+<h1>
+Hey Cindy, I hope you are doing good.<br><br>
+Can you please give me some money?
+</h1>
+
+<div class="buttons">
+<button id="btn1">No, I won't give you any money. 😒</button>
+
+<button id="btn2">I don't have money 😅</button>
+
+<button id="btn3">
+I will give you R100. Give me your bank details ❤️
+</button>
+</div>
+</div>
+
+<div id="finalMessage">
+<h2>
+Thank you! 😊<br><br>
+I knew you would never let me go through hard times.<br><br>
+My Capitec number is my WhatsApp number.<br>
+You can use my WhatsApp number for Capitec. ❤️
+</h2>
+</div>
+
+</div>
+
+<script>
+const btn1 = document.getElementById("btn1");
+const btn2 = document.getElementById("btn2");
+
+function moveButton(button){
+    const maxX = window.innerWidth - button.offsetWidth;
+    const maxY = window.innerHeight - button.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+btn1.addEventListener("mouseover", () => moveButton(btn1));
+btn2.addEventListener("mouseover", () => moveButton(btn2));
+
+btn1.addEventListener("touchstart", () => moveButton(btn1));
+btn2.addEventListener("touchstart", () => moveButton(btn2));
+
+document.getElementById("btn3").addEventListener("click", function(){
+    document.getElementById("question").style.display = "none";
+    document.getElementById("finalMessage").style.display = "block";
+});
+</script>
+
+</body>
+</html>
